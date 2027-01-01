@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>მადლობა და წყაროები — ფარახეთი 3D</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: 'Segoe UI', 'Noto Sans Georgian', system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 36px 18px 64px;
+      background: #111816;
+      color: #edf3ef;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    a {
+      color: #84d88a;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .back {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.18);
+      text-decoration: none;
+      color: #edf3ef;
+      background: rgba(255,255,255,0.06);
+      font-size: 14px;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: #b4ebb8;
+    }
+    .meta {
+      font-size: 13.5px;
+      color: rgba(237,243,239,0.78);
+      margin: 3px 0;
+    }
+    .license {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(116, 198, 122, 0.16);
+      border: 1px solid rgba(116, 198, 122, 0.35);
+      color: #9de8a3;
+    }
+    .note {
+      margin-top: 26px;
+      font-size: 13px;
+      color: rgba(237,243,239,0.7);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>მადლობა და წყაროები</h1>
+        <div class="meta">ფარახეთი 3D · საქართველოს 3D გაციფრულების ნაწილი</div>
+      </div>
+      <a class="back" href="./index.html">← დაბრუნება 3D-ში</a>
+    </header>
+    <div id="list">იტვირთება…</div>
+    <div class="note" id="summary"></div>
+  </div>
+  <script type="module">
+    const list = document.getElementById('list');
+    const summary = document.getElementById('summary');
+    try {
+      const r = await fetch('./credits.json');
+      const data = await r.json();
+      list.innerHTML = '';
+      for (const item of (data.items || [])) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const linkHtml = item.url
+          ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.url}</a>`
+          : '';
+        card.innerHTML = `
+          <h2>${item.name}</h2>
+          <div class="meta"><strong>ავტორი / წყარო:</strong> ${item.author}</div>
+          ${item.version ? `<div class="meta"><strong>ვერსია / გამოშვება:</strong> ${item.version}</div>` : ''}
+          ${linkHtml ? `<div class="meta"><strong>ბმული:</strong> ${linkHtml}</div>` : ''}
+          <div class="meta"><strong>რა შეიცვალა / გამოყენება:</strong> ${item.modifications}</div>
+          <span class="license">${item.license}</span>
+        `;
+        list.appendChild(card);
+      }
+      summary.textContent = data.note || '';
+    } catch (e) {
+      list.textContent = 'credits.json-ის ჩატვირთვა ვერ მოხერხდა: ' + e.message;
+    }
+  </script>
+</body>
+</html>

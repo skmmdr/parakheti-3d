@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ფარახეთი 3D — საქართველო 3D</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js",
+        "three/addons/": "./lib/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="loading" class="loading-overlay">
+    <div class="loading-card">
+      <h1>ფარახეთი 3D</h1>
+      <p class="loading-sub">რაჭა · ონის მუნიციპალიტეტი · 1:1 მასშტაბი</p>
+      <div class="loading-bar"><div id="loading-fill" class="loading-fill"></div></div>
+      <div id="loading-status" class="loading-status">მონაცემების ჩატვირთვა…</div>
+    </div>
+  </div>
+
+  <!-- Top-left: Title, Search, Location pill -->
+  <div id="hud-tl" class="hud-panel hud-tl">
+    <div class="brand-row">
+      <div class="brand-title">ფარახეთი 3D</div>
+      <span class="brand-badge">v1.0</span>
+    </div>
+    <div class="search-wrap">
+      <input id="search-input" type="text" placeholder="ძებნა: ეკლესია, ქუჩა, წყარო…" autocomplete="off" spellcheck="false">
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+    <div id="loc-pill" class="loc-pill">
+      <span id="loc-name">ფარახეთის ცენტრი</span>
+      <span class="sep">·</span>
+      <span id="loc-coords">43.3378, 42.5498</span>
+    </div>
+  </div>
+
+  <!-- Top-right: Mode, Time-of-day, Credits, Perf -->
+  <div id="hud-tr" class="hud-panel hud-tr">
+    <div class="btn-row">
+      <button id="btn-bike" class="hud-btn active" title="ველოსიპედი (F)">🚲 ველოსიპედი</button>
+      <button id="btn-fly" class="hud-btn" title="გადაფრენა (F)">🕊️ გადაფრენა</button>
+      <button id="btn-reset" class="hud-btn icon-btn" title="გზაზე დაბრუნება (R)">↺</button>
+      <button id="btn-bell" class="hud-btn icon-btn" title="ველოსიპედის ზარი (B)">🔔</button>
+      <button id="btn-sound" class="hud-btn icon-btn" title="ხმა (M)">🔇</button>
+      <button id="btn-perf" class="hud-btn icon-btn" title="სტატისტიკა (P)">📊</button>
+      <a class="hud-btn icon-btn" href="./credits.html" title="მადლობა და წყაროები">©</a>
+    </div>
+    <div class="tod-row">
+      <span class="tod-icon" id="tod-icon">☀️</span>
+      <input id="tod-slider" type="range" min="0" max="24" step="0.1" value="10.8" aria-label="დღის დრო">
+      <span id="tod-label" class="tod-label">10:48</span>
+    </div>
+    <div id="perf-box" class="perf-box hidden"></div>
+  </div>
+
+  <!-- Bottom-left: Interactive Minimap -->
+  <div id="hud-bl" class="hud-panel hud-bl">
+    <canvas id="minimap" width="176" height="176"></canvas>
+    <div class="minimap-hint">დააკლიკე გადასვლისთვის</div>
+  </div>
+
+  <!-- Bottom-right: Speed, Slope, Elevation, Controls -->
+  <div id="hud-br" class="hud-panel hud-br">
+    <div class="telemetry">
+      <div class="tel-item">
+        <span id="tel-speed" class="tel-val">0</span>
+        <span class="tel-unit">კმ/სთ</span>
+      </div>
+      <div class="tel-divider"></div>
+      <div class="tel-item">
+        <span id="tel-slope" class="tel-val">0%</span>
+        <span class="tel-unit">დახრა</span>
+      </div>
+      <div class="tel-divider"></div>
+      <div class="tel-item">
+        <span id="tel-alt" class="tel-val">960</span>
+        <span class="tel-unit">მ ზ.დ.</span>
+      </div>
+    </div>
+    <div class="controls-hint" id="controls-hint">
+      W/S/A/D ან ისრები · მაუსით მიმოხილვა · F ფრენა · R გზაზე
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls -->
+  <div id="touch-controls" class="touch-controls">
+    <div class="touch-pad-left">
+      <button data-act="fwd" class="touch-btn">▲</button>
+      <div class="touch-row">
+        <button data-act="left" class="touch-btn">◀</button>
+        <button data-act="back" class="touch-btn">▼</button>
+        <button data-act="right" class="touch-btn">▶</button>
+      </div>
+    </div>
+    <div class="touch-pad-right">
+      <button data-act="fly" class="touch-btn touch-small">🕊️</button>
+      <button data-act="up" class="touch-btn touch-small fly-only">⬆</button>
+      <button data-act="down" class="touch-btn touch-small fly-only">⬇</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
